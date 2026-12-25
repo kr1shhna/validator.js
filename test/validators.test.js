@@ -15237,6 +15237,29 @@ describe('Validators', () => {
         'GJ054GH4785',
       ],
     });
+    test({
+      validator: 'isLicensePlate',
+      args: ['en-GB'],
+      valid: [
+        'AB12 CDE',
+        'AB12CDE',
+        'AB12-CDE',
+        'A123 BCD',
+        'A123BCD',
+        'A12 BCD',
+        'ABC 123D',
+        'ABC123D',
+        'AB 12D',
+      ],
+      invalid: [
+        'ab12 cde',
+        'AB12 CDEF',
+        'AB12 CD',
+        '1234 ABC',
+        '',
+        'ABCD1234E',
+      ],
+    });
   });
   it('should validate VAT numbers', () => {
     test({
